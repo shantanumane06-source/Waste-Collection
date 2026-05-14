@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Card from "../components/Card";
 import StatusBadge from "../components/StatusBadge";
+import LocationTracker from "../components/LocationTracker";
 import { getMyBookings, cancelBooking } from "../api";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
@@ -24,6 +25,7 @@ export default function MyBookings() {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [selectedBooking, setSelectedBooking] = useState(null);
 
   useEffect(() => {
     if (!user) { navigate("/login"); return; }
@@ -86,7 +88,8 @@ export default function MyBookings() {
         <div className="flex flex-col gap-3">
           {visible.map((b) => (
             <div key={b.id}
-              className="bg-white border border-gray-200 rounded-xl px-5 py-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+              onClick={() => setSelectedBooking(b)}
+              className="bg-white border border-gray-200 rounded-xl px-5 py-4 flex flex-wrap items-center justify-between gap-3 shadow-sm hover:shadow-md hover:border-emerald-300 cursor-pointer transition-all">
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
                   <span className="font-semibold text-sm">
@@ -106,7 +109,7 @@ export default function MyBookings() {
               <div className="flex items-center gap-2 flex-shrink-0">
                 <StatusBadge status={b.status?.toLowerCase()} />
                 {b.status === "PENDING" && (
-                  <button onClick={() => handleCancel(b.id)}
+                  <button onClick={(e) => { e.stopPropagation(); handleCancel(b.id); }}
                     className="px-3 py-1.5 bg-red-500 hover:bg-red-600 text-white text-xs font-bold rounded-lg border-none cursor-pointer transition-colors">
                     Cancel
                   </button>
@@ -115,6 +118,11 @@ export default function MyBookings() {
             </div>
           ))}
         </div>
+      )}
+
+      {/* Location Tracker Modal */}
+      {selectedBooking && (
+        <LocationTracker booking={selectedBooking} onClose={() => setSelectedBooking(null)} />
       )}
     </div>
   );

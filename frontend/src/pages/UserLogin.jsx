@@ -44,7 +44,7 @@ export default function UserLogin() {
   }
 
   const googleLogin = () => {
-    window.location.href = "http://localhost:8080/oauth2/authorization/google";
+    window.location.href = "http://localhost:8081/oauth2/authorization/google";
   };
 
   return (
@@ -119,10 +119,18 @@ export default function UserLogin() {
         </Card>
       )}
 
-      <p className="text-center text-xs text-gray-500 mt-4">
-        Are you a collector?{" "}
-        <Link to="/collector" className="text-emerald-600 font-semibold">Register here</Link>
-      </p>
+      <div className="mt-6 space-y-3">
+        <p className="text-center text-xs text-gray-500">
+          Are you a collector?{" "}
+          <Link to="/login/collector" className="text-emerald-600 font-semibold">Register here</Link>
+        </p>
+        <button
+          onClick={() => navigate("/login")}
+          className="w-full text-sm text-gray-600 hover:text-emerald-600 bg-transparent border-none cursor-pointer"
+        >
+          ← Back to login options
+        </button>
+      </div>
     </div>
   );
 }

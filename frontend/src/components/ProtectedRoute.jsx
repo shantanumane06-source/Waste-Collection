@@ -12,9 +12,11 @@ export default function ProtectedRoute({ children, allowedRoles }) {
   );
 
   if (!user) {
-    // Redirect collectors to collector portal, everyone else to user login
+    // Redirect to the appropriate login page based on the route
+    const isAdminRoute = location.pathname.startsWith("/admin");
     const isCollectorRoute = location.pathname.startsWith("/collector");
-    return <Navigate to={isCollectorRoute ? "/collector" : "/login"} replace />;
+    const target = isAdminRoute ? "/login/admin" : isCollectorRoute ? "/login/collector" : "/login";
+    return <Navigate to={target} replace />;
   }
 
   if (allowedRoles && !allowedRoles.includes(user.role)) {

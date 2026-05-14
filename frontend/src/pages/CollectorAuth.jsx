@@ -156,6 +156,15 @@ export default function CollectorAuth() {
           </form>
         </Card>
       )}
+
+      <div className="text-center mt-6">
+        <button
+          onClick={() => navigate("/login")}
+          className="text-sm text-gray-600 hover:text-emerald-600 bg-transparent border-none cursor-pointer"
+        >
+          ← Back to login options
+        </button>
+      </div>
     </div>
   );
 }

@@ -29,7 +29,7 @@ export default function WalletPage() {
     if (!user) { navigate("/login"); return; }
     Promise.all([
       getWallet().then(r => setWallet(r.data)),
-      getWalletTxns().then(r => setTxns(r.data)),
+      getWalletTxns().then(r => setTxns(Array.isArray(r.data) ? r.data : [])),
     ]).finally(() => setLoading(false));
   }, [user, navigate]);
 
@@ -47,7 +47,7 @@ export default function WalletPage() {
         onSuccess: (result) => {
           setMsg({ type: "success", text: `✅ ₹${amount} added to wallet!` });
           getWallet().then(r => setWallet(r.data));
-          getWalletTxns().then(r => setTxns(r.data));
+          getWalletTxns().then(r => setTxns(Array.isArray(r.data) ? r.data : []));
           setTopupLoading(false);
         },
         onError: (e) => { setMsg({ type: "error", text: e }); setTopupLoading(false); },

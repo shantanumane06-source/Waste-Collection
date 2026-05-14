@@ -86,9 +86,8 @@ export default function AdminDashboard() {
   },[]);
 
   useEffect(()=>{
-    if(!user||user.role!=="ADMIN"){navigate("/login");return;}
     reload();
-  },[user,navigate,reload]);
+  },[reload]);
 
   const fUsers = users.filter(u=>[u.name,u.email].join(" ").toLowerCase().includes(search.toLowerCase()));
   const fCols  = collectors.filter(c=>[c.name,c.zone,c.email||""].join(" ").toLowerCase().includes(search.toLowerCase()));

@@ -64,18 +64,24 @@ export default function Navbar() {
                     : role === "collector" ? "bg-blue-100 text-emerald-700"
                     : "bg-emerald-100 text-emerald-700"}`}>{role}</span>
                 </div>
+                {role === "admin" && (
+                  <button onClick={() => navigate("/admin")}
+                    className="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white border-none cursor-pointer hover:bg-red-700 transition-colors">
+                    ⚙️ Admin
+                  </button>
+                )}
                 <button onClick={handleLogout}
                   className="px-3 py-1.5 rounded-lg text-xs font-bold border border-red-200 text-red-600 bg-transparent hover:bg-red-50 cursor-pointer transition-colors">
                   Logout
                 </button>
               </>
             ) : (
-              <div className="flex items-center gap-1 bg-emerald-50 rounded-lg p-1">
+              <div className="flex items-center gap-2 bg-emerald-50 rounded-lg px-3 py-1.5">
                 <button onClick={() => navigate("/login")}
                   className="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white border-none cursor-pointer hover:bg-emerald-700 transition-colors">
                   Login
                 </button>
-                <button onClick={() => navigate("/collector")}
+                <button onClick={() => navigate("/login/collector")}
                   className="px-3 py-1.5 rounded-lg text-xs font-bold bg-transparent text-gray-700 hover:bg-white border-none cursor-pointer transition-colors">
                   🚛 Collector
                 </button>
@@ -103,12 +109,20 @@ export default function Navbar() {
           ))}
           <div className="pt-2">
             {user ? (
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold">{user.name || user.email}</span>
-                <button onClick={handleLogout}
-                  className="px-3 py-1.5 rounded-lg text-xs font-bold border border-red-200 text-red-600 bg-transparent cursor-pointer transition-colors">
-                  Logout
-                </button>
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-semibold">{user.name || user.email}</span>
+                  <button onClick={handleLogout}
+                    className="px-3 py-1.5 rounded-lg text-xs font-bold border border-red-200 text-red-600 bg-transparent cursor-pointer transition-colors">
+                    Logout
+                  </button>
+                </div>
+                {role === "admin" && (
+                  <button onClick={() => { navigate("/admin"); setMenuOpen(false); }}
+                    className="w-full px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white border-none cursor-pointer hover:bg-red-700 transition-colors">
+                    ⚙️ Admin Dashboard
+                  </button>
+                )}
               </div>
             ) : (
               <div className="flex gap-2">
@@ -116,7 +130,7 @@ export default function Navbar() {
                   className="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white border-none cursor-pointer transition-colors">
                   Login
                 </button>
-                <button onClick={() => { navigate("/collector"); setMenuOpen(false); }}
+                <button onClick={() => { navigate("/login/collector"); setMenuOpen(false); }}
                   className="px-3 py-1.5 rounded-lg text-xs font-bold border border-gray-200 text-gray-700 bg-transparent cursor-pointer transition-colors">
                   🚛 Collector
                 </button>
